@@ -42,7 +42,7 @@ services:
       - "8090:4141"
     environment:
       # Optional: Pass a pre-generated GitHub token, or leave blank to use interactive device login
-      # - GH_TOKEN=${GH_TOKEN:-}
+      - GH_TOKEN=${GH_TOKEN:-}
     volumes:
       # Persists your GitHub OAuth session across container restarts
       - copilot-data:/root/.local/share/copilot-api

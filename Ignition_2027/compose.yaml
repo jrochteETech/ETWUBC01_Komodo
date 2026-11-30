@@ -1,6 +1,6 @@
 services:
   ignition-prod:
-    image: inductiveautomation/ignition:2027.2.0-beta1
+    image: inductiveautomation/ignition:2027.2.0-beta2
     ports:
       - "8089:8088"   # HTTP
       - "8044:8043"   # HTTPS

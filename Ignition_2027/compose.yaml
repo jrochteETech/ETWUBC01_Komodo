@@ -31,9 +31,27 @@ services:
       - ignition-2027:/usr/local/bin/ignition/data
     networks:
       - ignition-net
+  
+  copilot-proxy:
+    # Builds directly from ericc-ch/copilot-api (or swap with a prebuilt image)
+    build:
+      context: https://github.com
+    container_name: copilot-proxy
+    restart: unless-stopped
+    ports:
+      - "8090:4141"
+    environment:
+      # Optional: Pass a pre-generated GitHub token, or leave blank to use interactive device login
+      # - GH_TOKEN=${GH_TOKEN:-}
+    volumes:
+      # Persists your GitHub OAuth session across container restarts
+      - copilot-data:/root/.local/share/copilot-api
+    networks:
+      - ignition-net
 
 volumes:
   ignition-2027:
+  copilot-data:
 
 networks:
   ignition-net:

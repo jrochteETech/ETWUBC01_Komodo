@@ -35,7 +35,7 @@ services:
   copilot-api:
     # Builds directly from ericc-ch/copilot-api (or swap with a prebuilt image)
     build:
-      context: https://github.com/ericc-ch/copilot-api
+      context: https://github.com/ericc-ch/copilot-api.git
     container_name: copilot-api
     restart: unless-stopped
     ports:

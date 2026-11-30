@@ -39,7 +39,7 @@ services:
     container_name: copilot-api
     restart: unless-stopped
     ports:
-      - "4141:4141"
+      - "8090:4141"
     environment:
       # Optional: Pass a pre-generated GitHub token, or leave blank to use interactive device login
       - GH_TOKEN=${GH_TOKEN:-}

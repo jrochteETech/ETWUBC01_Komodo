@@ -34,11 +34,12 @@ def build_output_path(input_path):
     folder     = normalised.rsplit("/", 1)[0]
     filename   = normalised.rsplit("/", 1)[-1]
     timestamp  = system.date.format(system.date.now(), "yyyyMMddHHmmss")
+    runType = "DRY" if DRY_RUN else "LIVE"
     if "." in filename:
         base, ext = filename.rsplit(".", 1)
-        out_name  = "{}_results_{}.{}".format(base, timestamp, ext)
+        out_name  = "{}_{}_{}.{}".format(base, runType, timestamp, ext)
     else:
-        out_name  = "{}_results.csv".format(filename)
+        out_name  = "{}_{}_{}.csv".format(filename, runType, timestamp)
     return "{}/{}".format(folder, out_name)
 
 

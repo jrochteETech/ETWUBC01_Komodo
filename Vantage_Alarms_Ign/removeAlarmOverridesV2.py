@@ -149,7 +149,8 @@ def removeAlarmOverrides(provider, DRY_RUN, outputPath):
 provider = "default"
 DRY_RUN = True
 timestamp = system.date.format(system.date.now(), "yyyyMMddHHmmss")
-outputPath = r"C:\AlarmReports\{}_alarm_override_removal_results_{}.csv".format(provider, timestamp)
+runType = "DRY" if DRY_RUN else "LIVE"
+outputPath = r"C:\AlarmReports\{}_alarm_override_removal_{}_{}.csv".format(provider, runType, timestamp)
 
 startTime = system.date.now().getTime()
 removeAlarmOverrides(provider, DRY_RUN, outputPath)

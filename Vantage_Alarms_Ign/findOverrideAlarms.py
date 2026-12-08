@@ -71,10 +71,10 @@ def exportResults(rows, outputPath):
 		for row in rows
 		for key in row.get("differences", {}).keys()
 	]))
-	columns = ["message", "tagPath", "typeid"] + differenceColumns
+	columns = ["message", "tagPath", "typeid", "alarmName"] + differenceColumns
 	lines = [u",".join([csvEscape(column) for column in columns])]
 	for row in rows:
-		values = [row.get(column, "") for column in columns[:3]]
+		values = [row.get(column, "") for column in columns[:4]]
 		values.extend([
 			row.get("differences", {}).get(column, "")
 			for column in differenceColumns
@@ -198,6 +198,10 @@ def main(provider, outputPath):
 		typeInfo = gettypeid(provider, tagPath, udtInstances, configCache)
 		
 		overrideAlarm = each[1]
+		alarmName = "; ".join([
+			formatAlarmValue(alarm.get("name", ""))
+			for alarm in overrideAlarm
+		])
 		if typeInfo is not None:
 			typeID, relPath = typeInfo
 			udtAlarmPath = typeID+relPath
@@ -207,7 +211,8 @@ def main(provider, outputPath):
 					{
 						"message": "Alarm definition not found: " + udtAlarmPath,
 						"tagPath": tagPath,
-						"typeid": typeID
+						"typeid": typeID,
+						"alarmName": alarmName
 					}
 				)
 			elif overrideAlarm != allUDTAlarms[udtAlarmPath]:
@@ -229,6 +234,7 @@ def main(provider, outputPath):
 						"message": "Alarm config differs",
 						"tagPath": tagPath,
 						"typeid": typeID,
+						"alarmName": alarmName,
 						"differences": differences
 					}
 				)
@@ -238,7 +244,8 @@ def main(provider, outputPath):
 				{
 					"message": "UDT instance/type not found",
 					"tagPath": tagPath,
-					"typeid": ""
+					"typeid": "",
+					"alarmName": alarmName
 				}
 				)
 	#	print(each)
